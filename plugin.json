@@ -1,0 +1,30 @@
+{
+  "pluginmetadataversion": 2,
+  "name": "Kernel Callback Inventory",
+  "type": [
+    "helper"
+  ],
+  "api": [
+    "python3"
+  ],
+  "description": "List callbacks a Windows driver registers",
+  "longdescription": "Lists the kernel callbacks a Windows driver registers, decodes the registration structures, names and types the callback functions, and pairs each registration with the unregistration that undoes it.\n\n## Features\n\n- Finds the call sites of PsSetCreateProcessNotifyRoutine (and Ex, Ex2), PsSetCreateThreadNotifyRoutine (and Ex), PsSetLoadImageNotifyRoutine (and Ex), ObRegisterCallbacks, CmRegisterCallback (and Ex), FltRegisterFilter, FwpsCalloutRegister0 to 3, KeRegisterBugCheckCallback, KeRegisterBugCheckReasonCallback, PoRegisterPowerSettingCallback and ExRegisterCallback, and resolves constant callback arguments.\n- Decodes OB_CALLBACK_REGISTRATION (altitude, object types, operations, pre and post callbacks), FLT_REGISTRATION versions 0x0200 to 0x0203 (flags, operation array with major function names, context registrations, unload, instance and name provider callbacks) and FWPS_CALLOUT0 to 3 (callout key, flags, classify, notify and flow delete functions) for 64-bit and 32-bit layouts, including fields that code stores into a global structure at run time.\n- Names the callback object an ExRegisterCallback registers with, from its ExCreateCallback setup.\n- Creates functions at callback addresses, renames default-named ones after their role (for example ProcessNotify_1400012A0) and applies the WDK prototype, falling back to built-in C types.\n- Pairs registrations with PsRemove*, Remove = TRUE calls, ObUnRegisterCallbacks, CmUnRegisterCallback, FltUnregisterFilter, FwpsCalloutUnregister*, KeDeregisterBugCheck*, PoUnregisterPowerSettingCallback and ExUnregisterCallback, and flags registrations with no matching unregistration.\n- Writes a Markdown report and a JSON export, and comments and tags each site; a scan is one undo step.\n\n## Usage\n\nRun `Plugins > Kernel Callback Inventory > Scan Callbacks` on a driver. `Show Last Report`, `Export JSON...` and `Remove Annotations` are in the same menu. Settings are under `Settings > Kernel Callback Inventory`.",
+  "license": {
+    "name": "MIT",
+    "text": "MIT License\n\nCopyright (c) 2026 Kazuma Matsumoto\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "platforms": [
+    "Darwin",
+    "Linux",
+    "Windows"
+  ],
+  "installinstructions": {
+    "Darwin": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Linux": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Windows": "Install via the Extension Manager (Plugins > Manage Extensions)."
+  },
+  "dependencies": {},
+  "version": "1.0.0",
+  "author": "Kazuma Matsumoto",
+  "minimumbinaryninjaversion": 10601
+}
